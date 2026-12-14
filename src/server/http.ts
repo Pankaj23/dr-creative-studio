@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { SimulationService, WorkflowError, identity } from './workflow.ts';
+import { AuthStore, handleAuthRequest } from './auth.ts';
 
 export function assertLocalSimulation(mode: string) {
   if (mode !== 'local-simulation' || process.env.NODE_ENV === 'production' || process.env.DR_CREATIVE_ENV === 'production') throw new Error('Synthetic identities/payments are disabled outside explicit local-simulation mode.');
@@ -11,7 +12,7 @@ const sha = (value: string) => createHash('sha256').update(value).digest('hex');
 const cookieName = 'dr_creative_local_simulation';
 const mime: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 
-export function createSimulationServer(service: SimulationService, options: { mode: string; staticDir: string }) {
+export function createSimulationServer(service: SimulationService, options: { mode: string; staticDir: string; authStore?: AuthStore }) {
   assertLocalSimulation(options.mode);
   const root = path.resolve(options.staticDir);
   function session(request: http.IncomingMessage) {
@@ -20,11 +21,16 @@ export function createSimulationServer(service: SimulationService, options: { mo
     const row = service.store.db.prepare('SELECT * FROM sessions WHERE hash=?').get(sha(token));
     return row && Number(row.expires) > Date.now() ? { hash: row.hash as string, identity: row.identity as string, csrf: row.csrf as string } : undefined;
   }
+  const authStore = options.authStore;
   return http.createServer(async (request, response) => {
     response.setHeader('X-Content-Type-Options', 'nosniff');
     try {
       if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(request.headers.host ?? '')) throw new WorkflowError(421, 'LOCAL_HOST_ONLY', 'The simulator accepts only loopback hosts.');
       const url = new URL(request.url ?? '/', `http://${request.headers.host}`);
+      if (authStore && url.pathname.startsWith('/api/auth/')) {
+        await handleAuthRequest(authStore, request, response);
+        return;
+      }
       if (!url.pathname.startsWith('/api/sim/')) {
         if (!['GET', 'HEAD'].includes(request.method ?? '')) { response.writeHead(405).end(); return; }
         const decoded = decodeURIComponent(url.pathname);

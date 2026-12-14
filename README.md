@@ -64,7 +64,7 @@ npm.cmd run build
 npm.cmd audit
 ```
 
-Verified this phase: **44/44 tests**, strict typecheck, license checks for **16 installed packages**, build, and no VS Code source errors. Tests cover ownership/admin grants, stale identity reads, both deadlines, missed reminders/recovery, selected quantities, persistence after reopen, independent SQLite connections racing commands, late/uncertain/out-of-order payment, cancellation races, paid-item refund allocation and refund replay. The build rejects server/adapter modules in browser assets.
+Verified this phase: **72/72 tests**, strict typecheck, license checks for **16 installed packages**, build, and no VS Code source errors. Tests cover ownership/admin grants, stale identity reads, both deadlines, missed reminders/recovery, selected quantities, persistence after reopen, independent SQLite connections racing commands, late/uncertain/out-of-order payment, cancellation races, paid-item refund allocation and refund replay. Auth tests cover register, login, logout, session, change password, update name, CSRF, admin role and rate-limiting. The build rejects server/adapter modules in browser assets.
 
 Browser demonstrations completed configured cart → request → itemized quote → explicit acceptance → simulated payment → delivered tracking, and paid partial cancellation/refund before retained acceptance. Customer/admin layouts had no page overflow at 1440/768/390/360 CSS widths; light/dark and reload persistence were checked. See [phase results and known gaps](docs/SIMULATION-VERIFICATION.md). Earlier storefront-only evidence is retained in [Phase 1 verification](docs/VERIFICATION.md). Browser emulation is not physical-device certification.
 
@@ -74,7 +74,9 @@ The pinned stack remains React 19.3.1, React Router 7.18.5, TypeScript 7.0.2 and
 
 [Storefront routes](src/main.tsx) and [storefront UI](src/components/studio.tsx) retain the art-led experience; [simulation UI](src/simulation/workspace.tsx) is separate. [Server workflow](src/server/workflow.ts), [SQLite store](src/server/store.ts) and [HTTP boundary](src/server/http.ts) enforce authority. All committed monetary amounts are integer paise; no browser-submitted price/payment/refund amount is trusted. Quote revisions, acceptances, simulated invoices and financial events are immutable snapshots. Transaction locks, version checks and payload-bound retry keys protect mutations.
 
-Artwork/prices are disclosed concepts and sample selling amounts. Production cart actions still require Google sign-in. Tax rates, fiscal invoice treatment, exact boundaries, offer expiry and recovery/amendment deadlines are open; their [demo assumptions](docs/SIMULATION.md) remain labeled and production behavior is disabled/held. Noindex metadata remains appropriate for this review build.
+Artwork/prices are disclosed concepts and sample selling amounts. Email/password registration and sign-in are implemented; the production cart persists in memory until reload (server-side cart storage is a later work item). Tax rates, fiscal invoice treatment, exact boundaries, offer expiry and recovery/amendment deadlines are open; their [demo assumptions](docs/SIMULATION.md) remain labeled and production behavior is disabled/held. Noindex metadata remains appropriate for this review build.
+
+**Data directories:** Auth accounts are stored in `.local-simulation/auth.sqlite` (simulation mode) or `.data/auth.sqlite` (production preview). Both directories are gitignored. If you clone this repository, add `.data/` to `.gitignore` manually if it is not already present.
 
 ## Next phase
 
