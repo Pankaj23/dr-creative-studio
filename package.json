@@ -1,0 +1,16 @@
+{
+  "name": "dr-creative-studio", "version": "0.1.0", "private": true, "type": "module",
+  "engines": { "node": ">=26.13.1 <27", "npm": ">=11" },
+  "scripts": {
+    "dev": "node scripts/build.mjs --dev",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "sim": "node scripts/simulate.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/commerce.test.ts tests/workflow.test.ts tests/http.test.ts tests/session-read.test.ts",
+    "licenses": "node scripts/dependency-licenses.mjs",
+    "check": "npm run typecheck && npm test && npm run licenses"
+  },
+  "dependencies": { "react": "19.3.1", "react-dom": "19.3.1", "react-router-dom": "7.18.5" },
+  "devDependencies": { "@types/node": "26.6.6", "@types/react": "19.3.0", "@types/react-dom": "19.3.0", "typescript": "7.0.2", "esbuild": "0.28.2" }
+}

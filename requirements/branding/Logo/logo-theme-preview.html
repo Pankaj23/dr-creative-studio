@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dr Creative Studio approved logo</title>
+  <link rel="stylesheet" href="brand-logo.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eeeae4; color: #222; font-family: system-ui, sans-serif; }
+    main { max-width: 1160px; margin: auto; padding: 40px 24px; }
+    h1 { font-size: clamp(24px,4vw,36px); margin: 0 0 12px; }
+    p { line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 28px; }
+    .panel { padding: 28px; border-radius: 16px; }
+    .light { background: #fff; color: #202020; }
+    .dark { background: #171717; color: #fafafa; }
+    .label { margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-logo { width: 100%; margin: 24px auto; }
+    .caption { font-size: 14px; }
+    a { color: inherit; }
+    .sample { background: #fff; padding: 24px; margin-top: 24px; border-radius: 16px; }
+    .sample .brand-logo { width: 240px; margin: 8px 0; }
+    @media(max-width:680px) { .grid { grid-template-columns: 1fr; } }
+    @media print { body { background:white; } .dark { display:none; } .grid { display:block; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Dr Creative Studio</h1>
+  <p>Approved logo · Original design preserved in both themes</p>
+  <div class="grid">
+    <section class="panel light" data-theme="light">
+      <h2 class="label">Light theme</h2>
+      <img class="brand-logo on-light" src="dr-creative-studio-logo.png" width="1536" height="1024" alt="Dr Creative Studio">
+      <p class="caption">Original black logo on white or light backgrounds.</p>
+    </section>
+    <section class="panel dark" data-theme="dark">
+      <h2 class="label">Dark theme</h2>
+      <img class="brand-logo on-dark" src="dr-creative-studio-logo.png" width="1536" height="1024" alt="Dr Creative Studio">
+      <p class="caption">The same logo rendered white. Identical shape, lettering and transparency.</p>
+    </section>
+  </div>
+  <section class="sample" data-theme="light">
+    <h2 class="label">Smaller display</h2>
+    <img class="brand-logo on-light" src="dr-creative-studio-logo.png" width="1536" height="1024" alt="Dr Creative Studio">
+    <p class="caption">Check the intended physical print size before producing tags or stickers. Keep the original proportions and generous clear space.</p>
+  </section>
+  <p><a href="https://www.instagram.com/dr.creative.21/">@dr.creative.21</a></p>
+</main>
+</body>
+</html>

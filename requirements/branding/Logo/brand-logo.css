@@ -1,0 +1,20 @@
+/* Approved original image. Only this logo is inverted, never artwork photos. */
+.brand-logo {
+  display: block;
+  width: min(100%, 24rem);
+  height: auto;
+  object-fit: contain;
+  filter: none;
+}
+[data-theme="light"] .brand-logo { filter: none; }
+[data-theme="dark"] .brand-logo { filter: brightness(0) invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .brand-logo { filter: brightness(0) invert(1); }
+  [data-theme="light"] .brand-logo { filter: none; }
+}
+/* Use when the logo sits on a surface different from the page theme. */
+.brand-logo.on-light { filter: none !important; }
+.brand-logo.on-dark { filter: brightness(0) invert(1) !important; }
+@media print {
+  .brand-logo { filter: none !important; }
+}

@@ -1,0 +1,26 @@
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+.tools/
+.cache/
+test-results/
+.local-simulation/
+
+# Local tools, logs and operating-system files
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
